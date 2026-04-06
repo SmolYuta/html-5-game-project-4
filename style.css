@@ -1,0 +1,144 @@
+:root {
+    --board-bg: #1e2b38;
+    --light-off-bg: #34495e;
+    --light-on-bg: #f1c40f;
+    --text-light: #ecf0f1;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: var(--text-light);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.stats-container {
+  display: flex;
+  gap: 2rem;
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  background-color: var(--board-bg);
+  padding: 10px;
+  border-radius: 8px;
+  border: 3px solid black;
+}
+
+.cell {
+    width: 60px;
+    height: 60px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: background-color 0.5s ease, transform 0.5s ease;
+    user-select: none;
+}
+
+.cell:active {
+    transform: scale(0.95);
+}
+
+.light-on {
+    background-color: var(--light-on-bg);
+    box-shadow: 0 0 5px var(--light-on-bg);
+}
+.light-off {
+    background-color: var(--light-off-bg);
+    box-shadow: none;
+}
+
+.win-modal {
+  display: none; /* Show it with JS when you win! */
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fffbe7;
+  border: 3px solid #ffd700;
+  border-radius: 20px;
+  padding: 40px 30px;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  z-index: 1000;
+}
+
+.win-modal .trophy {
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+
+.win-modal span {
+  display: block;
+  margin: 10px 0;
+  font-size: 20px;
+  color: #333;
+}
+
+.button-container {
+  margin-top: 30px; /* You can adjust this value! */
+  text-align: center;
+}
+#restart-btn {
+  padding: 10px 20px;
+  font-size: 18px;
+  background-color: #ffeb3b;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#hintBtn {
+  margin-left: 10px;
+  background-color: #ffd700;
+  color: #222;
+  border-radius: 5px;
+  padding: 8px 16px;
+}
+
+.hint-modal {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fffbea;
+  border: 2px solid #ffd700;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  z-index: 1000;
+  text-align: center;
+}
+.hint-modal.show {
+  display: block;
+}
+.close-btn {
+  margin-top: 16px;
+  padding: 8px 24px;
+  background: #ffd700;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.modal-container.show .modal-content {
+    animation: fadeIn 0.5s ease-out;
+}
